@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>14ZA | عالم الصور والمنشورات</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:#fff;
+ font-family:Arial,sans-serif;
+}
+html{scroll-behavior:smooth}
+header{
+ background:#181818;padding:16px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #333;
+}
+.logo{font-size:30px;font-weight:900;color:#ff7900}
+nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
+nav a:hover{color:#ff7900}
+.hero{
+ padding:65px 20px;text-align:center;
+ background:radial-gradient(ellipse at center,#492000,#151515 65%);
+}
+.hero h1{font-size:42px;margin:10px}
+.hero h1 span{color:#ff7900}
+.hero p{color:#ccc;line-height:1.8}
+.btn{
+ border:0;border-radius:9px;padding:13px 23px;
+ background:#ff7900;color:#111;font-weight:bold;
+ cursor:pointer;transition:.3s;
+}
+.btn:hover{transform:scale(1.05);background:#ff9c36}
+.container{max-width:1100px;margin:auto;padding:30px 16px}
+.section-title{
+ color:#ff7900;font-size:25px;margin-bottom:20px
+}
+.upload{
+ background:#1d1d1d;padding:22px;
+ border:1px solid #333;border-radius:15px;
+ margin-bottom:30px;
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #444;border-radius:9px;
+ background:#111;color:white;font-size:15px;
+}
+textarea{min-height:90px;resize:vertical}
+input[type=file]{padding:10px}
+.filters{
+ display:flex;gap:10px;flex-wrap:wrap;margin:20px 0
+}
+.filter{
+ padding:9px 17px;border:1px solid #ff7900;
+ border-radius:25px;background:transparent;color:white;
+ cursor:pointer
+}
+.filter.active,.filter:hover{background:#ff7900;color:#111}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+ gap:18px;
+}
+.post{
+ background:#1c1c1c;border-radius:14px;overflow:hidden;
+ border:1px solid #333;animation:appear .5s ease;
+ transition:.3s;
+}
+.post:hover{transform:translateY(-5px);border-color:#ff7900}
+.post img{width:100%;height:220px;object-fit:cover;display:block}
+.post-content{padding:15px}
+.post h3{color:#ff7900;margin:5px 0 10px}
+.post p{color:#ccc;line-height:1.7;overflow-wrap:anywhere}
+.post small{color:#888}
+.delete{
+ background:#333;color:#ff7777;border:0;padding:8px 12px;
+ border-radius:7px;cursor:pointer;margin-top:8px
+}
+.empty{text-align:center;color:#999;padding:40px;grid-column:1/-1}
+footer{
+ background:#191919;text-align:center;padding:30px;
+ color:#aaa;margin-top:40px;border-top:1px solid #333
+}
+footer span{color:#ff7900}
+.float{
+ position:fixed;bottom:20px;left:15px;z-index:20;
+ display:flex;flex-direction:column;gap:10px
+}
+.float a{
+ text-decoration:none;color:white;padding:13px 18px;
+ border-radius:30px;font-weight:bold;box-shadow:0 3px 12px #0008
+}
+.wa{background:#20b95a}
+.call{background:#1877ee}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+ .hero h1{font-size:30px}
+ nav a{margin:0 4px;font-size:12px}
+ header{padding:13px}
+ .logo{font-size:25px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .post img{height:150px}
+ .post-content{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">14ZA.</div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#publish">نشر</a>
+  <a href="#gallery">المنشورات</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>مرحبا بك في <span>14ZA</span></h1>
+ <h1>شارك إبداعك معنا 🧡</h1>
+ <p>منصة الصور والمنشورات الخاصة بك<br>
+ اكتشف، شارك، واستمتع بعالم 14ZA</p>
+ <a href="#gallery"><button class="btn">اكتشف المنشورات</button></a>
+</section>
+
+<main class="container">
+
+<section id="publish">
+ <h2 class="section-title">✦ أضف منشورك</h2>
+ <div class="upload">
+  <input id="title" placeholder="عنوان المنشور">
+  <textarea id="description" placeholder="اكتب وصف المنشور هنا..."></textarea>
+  <select id="category">
+   <option value="عام">عام</option>
+   <option value="صور">صور</option>
+   <option value="أخبار">أخبار</option>
+   <option value="منوعات">منوعات</option>
+  </select>
+  <label>اختر صورة من هاتفك:</label>
+  <input type="file" id="photo" accept="image/*">
+  <button class="btn" onclick="addPost()">+ نشر المنشور</button>
+  <p id="message"></p>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2 class="section-title">✦ أحدث المنشورات</h2>
+ <input id="search" placeholder="🔍 ابحث عن منشور..."
+ oninput="renderPosts()">
+
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('الكل',this)">الكل</button>
+  <button class="filter" onclick="setFilter('صور',this)">الصور</button>
+  <button class="filter" onclick="setFilter('أخبار',this)">الأخبار</button>
+  <button class="filter" onclick="setFilter('منوعات',this)">منوعات</button>
+ </div>
+
+ <div class="grid" id="posts"></div>
+</section>
+
+</main>
+
+<div class="float">
+ <a class="wa" href="https://wa.me/212601222336" target="_blank">WhatsApp</a>
+ <a class="call" href="tel:+212601222336">اتصل بنا</a>
+</div>
+
+<footer>
+ <h2><span>14ZA</span></h2>
+ <p>عالم الصور والمنشورات</p>
+ <p>جميع الحقوق محفوظة © 2026</p>
+</footer>
+
+<script>
+let posts = [];
+let filter = "الكل";
+
+try {
+ posts = JSON.parse(localStorage.getItem("14za_posts") || "[]");
+ if (!Array.isArray(posts)) posts = [];
+} catch(e) {
+ posts = [];
+}
+
+function savePosts(){
+ try {
+  localStorage.setItem("14za_posts",JSON.stringify(posts));
+  return true;
+ } catch(e) {
+  return false;
+ }
+}
+
+function addPost(){
+ const title = document.getElementById("title").value.trim();
+ const description = document.getElementById("description").value.trim();
+ const category = document.getElementById("category").value;
+ const file = document.getElementById("photo").files[0];
+ const message = document.getElementById("message");
+
+ if(!title){
+  message.textContent="اكتب عنوان المنشور أولا";
+  return;
+ }
+
+ if(file && file.size > 1.5*1024*1024){
+  message.textContent="الصورة كبيرة، اختر صورة أقل من 1.5MB";
+  return;
+ }
+
+ if(!file){
+  createPost(title,description,category,"");
+  return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = function(){
+  createPost(title,description,category,reader.result);
+ };
+ reader.onerror = function(){
+  message.textContent="تعذر قراءة الصورة";
+ };
+ reader.readAsDataURL(file);
+}
+
+function createPost(title,description,category,image){
+ const post = {
+  id:Date.now(),
+  title,description,category,image,
+  date:new Date().toLocaleDateString("ar")
+ };
+
+ posts.unshift(post);
+
+ if(!savePosts()){
+  posts.shift();
+  document.getElementById("message").textContent=
+   "مساحة التخزين ممتلئة. احذف بعض المنشورات أو اختر صورة أصغر.";
+  return;
+ }
+
+ document.getElementById("title").value="";
+ document.getElementById("description").value="";
+ document.getElementById("photo").value="";
+ document.getElementById("message").textContent="تم نشر المنشور بنجاح 🧡";
+ renderPosts();
+}
+
+function setFilter(value,button){
+ filter=value;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderPosts();
+}
+
+function deletePost(id){
+ if(!confirm("هل تريد حذف هذا المنشور؟")) return;
+ const oldPosts=posts;
+ posts=posts.filter(p=>p.id!==id);
+ if(!savePosts()){
+  posts=oldPosts;
+  alert("تعذر حفظ التغيير");
+  return;
+ }
+ renderPosts();
+}
+
+function renderPosts(){
+ const container=document.getElementById("posts");
+ const query=document.getElementById("search").value.toLowerCase();
+
+ const visible=posts.filter(p=>{
+  const matchesFilter=filter==="الكل" || p.category===filter;
+  const matchesSearch=(p.title+" "+p.description).toLowerCase().includes(query);
+  return matchesFilter && matchesSearch;
+ });
+
+ container.innerHTML="";
+
+ if(visible.length===0){
+  container.innerHTML='<div class="empty">لا توجد منشورات حاليا 🧡</div>';
+  return;
+ }
+
+ visible.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="post";
+
+  if(p.image){
+   const img=document.createElement("img");
+   img.src=p.image;
+   img.alt=p.title;
+   img.loading="lazy";
+   card.appendChild(img);
+  }
+
+  const content=document.createElement("div");
+  content.className="post-content";
+
+  const heading=document.createElement("h3");
+  heading.textContent=p.title;
+
+  const category=document.createElement("small");
+  category.textContent="✦ "+p.category+" | "+p.date;
+
+  const description=document.createElement("p");
+  description.textContent=p.description;
+
+  const remove=document.createElement("button");
+  remove.className="delete";
+  remove.textContent="حذف المنشور";
+  remove.onclick=()=>deletePost(p.id);
+
+  content.append(heading,category,description,remove);
+  card.appendChild(content);
+  container.appendChild(card);
+ });
+}
+
+renderPosts();
+</script>
+
+</body>
+</html>
